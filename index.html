@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LS GS Sections Chemistry Curriculum</title>
+<meta name="description" content="Interactive Grade 12 Chemistry lessons for the LS and GS Sections, prepared by Mohammad Farhat.">
+<style>
+:root{--bg:#f4f7fc;--panel:#fff;--ink:#14213d;--mut:#5b6784;--line:#d9e1ef;--acc:#2e86c1;--shadow:0 10px 30px rgba(30,60,120,.12)}
+:root[data-theme=dark]{--bg:#0d1322;--panel:#161f36;--ink:#eaf1ff;--mut:#9fb0d0;--line:#26345a;--acc:#4ea1ff;--shadow:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Calibri,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:20;display:flex;gap:.7rem;align-items:center;padding:.6rem 1.2rem;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top b{flex:1;font-size:1.05rem}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:.4rem .8rem;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.hero{position:relative;overflow:hidden;margin:1.2rem auto;max-width:1300px;border-radius:26px;padding:3.2rem 2.2rem;color:#fff;background:linear-gradient(120deg,#6c3483,#2e86c1 55%,#17a589);box-shadow:var(--shadow)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative}
+.hero small{letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;margin:.4rem 0 .7rem}
+.hero p{max-width:46rem;font-size:1.1rem;margin:.2rem 0;opacity:.95}
+.by{margin-top:1rem;font-weight:700}
+.wrap{max-width:1300px;margin:0 auto;padding:0 1.2rem 3rem}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.2rem 0}
+.tools input{flex:1;min-width:14rem;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.unit{margin:2rem 0 .8rem;display:flex;align-items:center;gap:.7rem;font-size:1.35rem;font-weight:800}
+.unit i{width:14px;height:34px;border-radius:7px;background:var(--c)}
+.unit span{font-weight:500;font-size:.95rem;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:1rem 1.1rem 1.1rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 36px color-mix(in srgb,var(--c) 30%,transparent)}
+.num{display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:12px;background:var(--c);color:#fff;font-weight:800;font-size:1.15rem}
+.card h3{margin:.7rem 0 .3rem;font-size:1.15rem}
+.card p{margin:0 0 .8rem;color:var(--mut);font-size:.95rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.8rem}
+.tags em{font-style:normal;font-size:.75rem;padding:.12rem .5rem;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 40%,var(--line))}
+.go{font-weight:700;color:var(--c)}
+.empty{display:none;text-align:center;color:var(--mut);padding:2rem}
+footer{text-align:center;color:var(--mut);padding:1.5rem;border-top:1px solid var(--line);font-size:.92rem}
+@media(max-width:600px){.hero{margin:.7rem;padding:2rem 1.2rem}}
+</style>
+</head>
+<body>
+<div class="top"><b>⚗ LS GS Sections Chemistry Curriculum</b><button class="btn" id="th">🌙 Dark</button></div>
+<header class="hero"><canvas id="cv"></canvas><div>
+<small>Grade 12 · LS and GS Sections</small>
+<h1>LS GS Sections<br>Chemistry Curriculum</h1>
+<p>Thirteen interactive chapters with animated simulations, 3D molecules, virtual labs, hide / show answers and exam-style problems. Click a chapter to open it, and use a laptop or a TV screen.</p>
+<div class="by">✍ Prepared by Mohammad Farhat</div></div></header>
+<main class="wrap">
+<div class="tools"><input id="q" type="search" placeholder="Search a chapter or a topic (e.g. titration, esters, equilibrium)…" aria-label="Search">
+<button class="btn chip on" data-u="all">All chapters</button><button class="btn chip" data-u="1">Kinetics</button><button class="btn chip" data-u="2">Equilibrium</button><button class="btn chip" data-u="3">Acids and bases</button><button class="btn chip" data-u="4">Organic chemistry</button></div>
+<div id="list"></div><div class="empty" id="none">No chapter matches your search.</div>
+</main>
+<footer>Grade 12 · LS and GS Sections · Chemistry · Prepared by Mohammad Farhat</footer>
+<script>
+var UNITS={1:['Chemical Kinetics','#e67e22'],2:['Chemical Equilibrium','#8e44ad'],3:['Acids and Bases','#2e86c1'],4:['Organic Chemistry','#16a085']};
+var CH=[
+[1,1,'Chemical Kinetics: Rates and Half-Life Time','Reaction rates, average and instantaneous rates from graphs, and the half-life time.','LS_GS_Sections_Chapter_1_Chemical_Kinetics_Rates_and_Half_Life_Time.html',['rate','half-life','graphs']],
+[2,1,'Kinetic Factors','Concentration, temperature, catalyst and the state of division: how they change the speed of a reaction.','LS_GS_Sections_Chapter_2_Kinetic_Factors.html',['catalyst','temperature','concentration']],
+[3,2,'Chemical Equilibrium','Reversible reactions, the equilibrium constant K, the quotient Q and Le Chatelier\'s principle.','LS_GS_Sections_Chapter_3_Chemical_Equilibrium.html',['K','Q','Le Chatelier']],
+[4,3,'pH: Definition and Measurements','The pH scale, the ionic product of water, strong acids and bases, and pH measurement.','LS_GS_Sections_Chapter_4_pH_Definition_and_Measurements.html',['pH','Kw','3D molecules']],
+[5,3,'Strong Acid–Strong Base Reaction and Titration','Net ionic equation, virtual titration, the equivalence point, indicators and the parallel tangents.','LS_GS_Sections_Chapter_5_Strong_Acid_Strong_Base_Reaction_and_Titration.html',['titration','indicators','equivalence']],
+[6,3,'Conjugate Acid–Base Pairs (Couples)','Strong and weak electrolytes, dilution, and proton transfer between conjugate couples.','LS_GS_Sections_Chapter_6_Conjugate_Acid_Base_Pairs_Couples.html',['couples','weak acids','dilution']],
+[7,3,'Classification of Conjugate Acid–Base Couples','Ka and pKa, the animated γ rule and its opposite, predominance domains and indicators.','LS_GS_Sections_Chapter_7_Classification_of_Conjugate_Acid_Base_Couples.html',['pKa','γ rule','predominance']],
+[8,3,'Titration Curves of Weak Acids and Bases','Weak acid or weak base titrations, the half-equivalence point, and animated parallel tangents.','LS_GS_Sections_Chapter_8_Titration_Curves_of_Weak_Acids_and_Bases.html',['titration curves','parallel tangents','buffer']],
+[9,4,'Functional Groups of Some Organic Families','Writing and naming molecules, and recognizing the functional groups of organic families.','LS_GS_Sections_Chapter_9_Functional_Groups_of_Some_Organic_Families.html',['IUPAC','functional groups','3D molecules']],
+[10,4,'Alcohols','Classes, nomenclature, preparation and reactions of alcohols, including oxidation.','LS_GS_Sections_Chapter_10_Alcohols.html',['alcohols','oxidation','isomers']],
+[11,4,'Carbonyl Compounds: Aldehydes and Ketones','Names, tests, oxidation and reduction of aldehydes and ketones.','LS_GS_Sections_Chapter_11_Carbonyl_Compounds_Aldehydes_and_Ketones.html',['aldehydes','ketones','tests']],
+[12,4,'Carboxylic Acids','Structure, acid character, preparation and reactions of carboxylic acids.','LS_GS_Sections_Chapter_12_Carboxylic_Acids.html',['acid character','Ka','titration']],
+[13,4,'Carboxylic Acid Derivatives: Esters','Esterification and hydrolysis, equilibrium yield, saponification and other derivatives.','LS_GS_Sections_Chapter_13_Carboxylic_Acid_Derivatives_Esters.html',['esterification','hydrolysis','yield']]];
+var cur='all',L=document.getElementById('list');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){var q=document.getElementById('q').value.trim().toLowerCase(),h='',n=0;
+ [1,2,3,4].forEach(function(u){if(cur!=='all'&&cur!=u)return;
+  var cs=CH.filter(function(c){return c[1]===u&&(!q||(c[2]+' '+c[3]+' '+c[5].join(' ')+' chapter '+c[0]).toLowerCase().indexOf(q)>-1)});
+  if(!cs.length)return;n+=cs.length;
+  h+='<div class="unit" style="--c:'+UNITS[u][1]+'"><i></i>Unit '+u+' · '+UNITS[u][0]+'<span>'+cs.length+' chapter'+(cs.length>1?'s':'')+'</span></div><div class="grid">'+
+  cs.map(function(c){return '<a class="card" style="--c:'+UNITS[u][1]+'" href="'+c[4]+'"><span class="num">'+c[0]+'</span><h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p><div class="tags">'+c[5].map(function(t){return '<em>'+esc(t)+'</em>'}).join('')+'</div><span class="go">Open the chapter ➜</span></a>'}).join('')+'</div>'});
+ L.innerHTML=h;document.getElementById('none').style.display=n?'none':'block'}
+document.getElementById('q').oninput=render;
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.remove('on')});b.classList.add('on');cur=b.dataset.u;render()}});
+render();
+var R=document.documentElement,tb=document.getElementById('th');
+function setT(t){R.dataset.theme=t;tb.textContent=t==='dark'?'☀ Light':'🌙 Dark';try{localStorage.setItem('lsgs-theme',t)}catch(e){}}
+var st=null;try{st=localStorage.getItem('lsgs-theme')}catch(e){}
+setT(st||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.onclick=function(){setT(R.dataset.theme==='dark'?'light':'dark')};
+// floating molecules in the hero
+(function(){var c=document.getElementById('cv'),x=c.getContext('2d'),P=[],W,H;
+ function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}rs();addEventListener('resize',rs);
+ for(var i=0;i<26;i++)P.push({x:Math.random(),y:Math.random(),r:6+Math.random()*12,vx:(Math.random()-.5)*.0007,vy:(Math.random()-.5)*.0007,k:Math.random()*3|0});
+ var COL=['#ffffff','#ffd1d1','#d6eaff'];
+ (function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.x=(p.x+p.vx+1)%1;p.y=(p.y+p.vy+1)%1});
+  x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;
+  for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var dx=(P[i].x-P[j].x)*W,dy=(P[i].y-P[j].y)*H;if(dx*dx+dy*dy<(W*.09)*(W*.09)){x.beginPath();x.moveTo(P[i].x*W,P[i].y*H);x.lineTo(P[j].x*W,P[j].y*H);x.stroke()}}
+  P.forEach(function(p){x.fillStyle=COL[p.k];x.globalAlpha=.35;x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fill()});x.globalAlpha=1;requestAnimationFrame(f)})()})();
+</script>
+</body>
+</html>
